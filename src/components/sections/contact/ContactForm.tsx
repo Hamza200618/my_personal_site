@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { FormEvent, ChangeEvent } from 'react';
-import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Loader2, Send } from 'lucide-react';
 import { Button } from '@/components/common/Button';
-import { PROJECT_TYPES } from '@/data/contact';
+import { PROJECT_TYPES, WHATSAPP_BASE_URL } from '@/data/contact';
 import { cn } from '@/utils/cn';
 
 interface FormData {
@@ -60,15 +60,35 @@ function validateForm(form: FormData): FormErrors {
   return errors;
 }
 
+function buildWhatsAppUrl(form: FormData): string {
+  const lines: string[] = [
+    "Hello Hamza! I'm reaching out from your portfolio website.",
+    '',
+    `*Name:* ${form.name.trim()}`,
+    `*Email:* ${form.email.trim()}`,
+  ];
+
+  if (form.company.trim()) lines.push(`*Company:* ${form.company.trim()}`);
+  lines.push(`*Subject:* ${form.subject.trim()}`);
+  if (form.projectType) lines.push(`*Project Type:* ${form.projectType}`);
+  if (form.budget.trim()) lines.push(`*Budget:* ${form.budget.trim()}`);
+  if (form.timeline.trim()) lines.push(`*Timeline:* ${form.timeline.trim()}`);
+
+  lines.push('', '*Message:*', form.message.trim());
+
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 /**
- * ContactForm — professional contact form with validation and mock submission.
- * Architecture supports future providers (EmailJS, Resend, Formspree, custom API).
+ * ContactForm — professional contact form with validation and direct WhatsApp handoff.
+ * Submitting opens WhatsApp pre-filled with every form detail the visitor entered.
  */
 export function ContactForm() {
   const [form, setForm] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState<string>('');
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
@@ -82,7 +102,7 @@ export function ContactForm() {
     }
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validateForm(form);
     setErrors(validationErrors);
@@ -90,12 +110,18 @@ export function ContactForm() {
     if (Object.keys(validationErrors).length > 0) return;
 
     setIsSubmitting(true);
-    // Mock submission — replace with provider integration later
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    const url = buildWhatsAppUrl(form);
+    setWhatsappUrl(url);
+
+    // Open synchronously inside the submit gesture so browsers do not block the popup
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = url;
+    }
+
     setIsSubmitting(false);
     setIsSuccess(true);
     setForm(initialForm);
-    setTimeout(() => setIsSuccess(false), 4000);
   };
 
   return (
@@ -115,10 +141,23 @@ export function ContactForm() {
           animate={{ opacity: 1, y: 0 }}
           role="status"
           aria-live="polite"
-          className="mb-6 flex items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-400"
+          className="mb-6 flex flex-col gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-400 sm:flex-row sm:items-center sm:justify-between"
         >
-          <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-          Thank you! Your message has been sent. I'll get back to you within 24 hours.
+          <div className="flex items-center gap-3">
+            <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Opening WhatsApp with your message details...</span>
+          </div>
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25"
+            >
+              Open WhatsApp
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
         </motion.div>
       )}
 

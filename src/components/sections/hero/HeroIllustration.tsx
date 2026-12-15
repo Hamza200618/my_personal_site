@@ -1,145 +1,49 @@
 import { motion } from 'framer-motion';
 
-/** Predefined node positions for the abstract neural graph. */
-const NODES = [
-  { x: 120, y: 60 },
-  { x: 40, y: 140 },
-  { x: 200, y: 130 },
-  { x: 80, y: 240 },
-  { x: 240, y: 260 },
-  { x: 160, y: 340 },
-];
-
-/** Connections between node indexes. */
-const EDGES: Array<[number, number]> = [
-  [0, 1],
-  [0, 2],
-  [1, 3],
-  [2, 3],
-  [2, 4],
-  [3, 5],
-  [4, 5],
-];
-
-interface NodePoint {
-  x: number;
-  y: number;
-}
-
-/** Draw a smooth bezier edge between two nodes. */
-function buildEdgePath(from: NodePoint, to: NodePoint): string {
-  const midX = (from.x + to.x) / 2;
-  return `M ${from.x} ${from.y} C ${midX} ${from.y}, ${midX} ${to.y}, ${to.x} ${to.y}`;
-}
-
 /**
- * HeroIllustration — abstract AI neural-network visualization.
- * A minimal floating geometric system: nodes, connecting edges,
- * a pulsing core, and orbiting rings. Pure SVG + Framer Motion.
- * Lazy-friendly: rendered only when mounted.
+ * HeroIllustration — editorial monochrome portrait framed inside a circular
+ * dark charcoal spotlight, matching the reference layout.
  */
 export function HeroIllustration() {
   return (
-    <div
-      role="img"
-      aria-label="Abstract AI neural network visualization"
-      className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center"
-    >
-      {/* Glow behind the illustration */}
-      <div className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/25 to-accent/25 blur-3xl" />
+    <div className="relative mx-auto flex h-[310px] w-[310px] items-center justify-center sm:h-[390px] sm:w-[390px] lg:h-[440px] lg:w-[440px] xl:h-[480px] xl:w-[480px]">
+      {/* Subtle warm ambient rim glow behind the portrait circle */}
+      <div
+        aria-hidden="true"
+        className="absolute -inset-4 rounded-full bg-gradient-to-tr from-primary/15 via-transparent to-accent/10 blur-3xl"
+      />
 
-      <motion.svg
-        viewBox="0 0 280 400"
-        className="relative h-full w-full"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: 'easeOut' }}
+      {/* Thin outer ring */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 rounded-full border border-white/[0.06]"
+      />
+
+      {/* Circular charcoal backdrop + seamlessly blended monochrome portrait */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="relative h-full w-full overflow-hidden rounded-full bg-gradient-to-b from-[#1F1F1F] via-[#191919] to-[#121212] shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
       >
-        <defs>
-          <linearGradient id="node-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#7C3AED" />
-          </linearGradient>
-          <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Pulsing core */}
-        <motion.circle
-          cx="140"
-          cy="200"
-          r="46"
-          fill="url(#core-glow)"
-          animate={{ scale: [1, 1.25, 1], opacity: [0.7, 1, 0.7] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        {/* Soft studio spotlight behind head & shoulders */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(255,255,255,0.07)_0%,transparent_66%)]"
         />
 
-        {/* Orbiting rings */}
-        <motion.ellipse
-          cx="140"
-          cy="200"
-          rx="130"
-          ry="48"
-          fill="none"
-          stroke="rgba(96,165,250,0.18)"
-          strokeWidth="1"
-          animate={{ rotate: [0, 360] }}
-          transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '140px 200px' }}
-        />
-        <motion.ellipse
-          cx="140"
-          cy="200"
-          rx="96"
-          ry="36"
-          fill="none"
-          stroke="rgba(124,58,237,0.18)"
-          strokeWidth="1"
-          animate={{ rotate: [360, 0] }}
-          transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '140px 200px' }}
+        <img
+          src="/personal/hamza-portrait.jpg"
+          alt="Syed Hamza Kamal — AI & Full-Stack Developer"
+          className="relative z-10 h-full w-full scale-[1.06] object-cover object-[50%_32%] grayscale contrast-[1.1] brightness-[1.05] mix-blend-lighten"
         />
 
-        {/* Edges */}
-        {EDGES.map(([from, to], index) => (
-          <motion.path
-            key={`edge-${index}`}
-            d={buildEdgePath(NODES[from], NODES[to])}
-            fill="none"
-            stroke="url(#node-gradient)"
-            strokeWidth="1"
-            strokeOpacity="0.25"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.2, delay: 0.3 + index * 0.12, ease: 'easeOut' }}
-          />
-        ))}
-
-        {/* Nodes */}
-        {NODES.map((node, index) => (
-          <motion.g
-            key={`node-${index}`}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 + index * 0.1, ease: 'easeOut' }}
-          >
-            <circle cx={node.x} cy={node.y} r="6" fill="#0F172A" stroke="url(#node-gradient)" strokeWidth="2" />
-            <circle cx={node.x} cy={node.y} r="2" fill="#60A5FA" />
-          </motion.g>
-        ))}
-
-        {/* Floating core orb */}
-        <motion.g
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <circle cx="140" cy="200" r="18" fill="url(#node-gradient)" />
-          <circle cx="140" cy="200" r="18" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-          <circle cx="140" cy="200" r="6" fill="rgba(255,255,255,0.85)" />
-        </motion.g>
-      </motion.svg>
+        {/* Soft bottom vignette for seamless circular edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/4 bg-gradient-to-t from-[#121212] via-[#121212]/40 to-transparent"
+        />
+      </motion.div>
     </div>
   );
 }

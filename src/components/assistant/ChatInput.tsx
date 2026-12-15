@@ -35,7 +35,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Ask me about Hamza, NexusAI, or my projects..."
+          placeholder="Ask me about Hamza, DevIgniteStudio, or his projects..."
           rows={1}
           aria-label="Message Hamza AI"
           disabled={disabled}

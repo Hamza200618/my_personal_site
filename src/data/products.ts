@@ -1,7 +1,58 @@
 import type { Product } from '@/types';
 
-/** Featured products — AI-powered software built by NexusAI. */
+/** Featured products — AI-powered software built by Syed Hamza Kamal & NexusAI. */
 export const PRODUCTS: Product[] = [
+  {
+    title: 'SupportNova AI',
+    category: 'ai',
+    summary:
+      'An enterprise-grade AI complaint resolution & policy compliance platform built with FastAPI, PostgreSQL + pgvector semantic retrieval, structured LLM output, and a deterministic Python validation layer.',
+    problem:
+      'Support teams struggle to enforce complex business rules and policy compliance when using unconstrained LLMs to classify and draft responses to customer complaints.',
+    solution:
+      'Grounded complaint classification and structured JSON response drafting via SentenceTransformers + pgvector retrieval, paired with a deterministic Python rule validator that routes disagreements to human review.',
+    technologies: [
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'pgvector',
+      'SQLAlchemy',
+      'Claude API',
+      'Gemini API',
+      'SentenceTransformers',
+      'JWT',
+    ],
+    features: [
+      '5-Role RBAC',
+      'JWT Authentication',
+      'pgvector Policy Retrieval',
+      'Structured JSON LLM',
+      'Deterministic Rule Validator',
+      'Human Review Routing',
+      'Audit History',
+    ],
+    metrics: [
+      { label: 'User Roles', value: 5 },
+      { label: 'AI Layer', value: 1, suffix: ' RAG+LLM' },
+      { label: 'Vector DB', value: 1, suffix: ' pgvector' },
+      { label: 'Validation', value: 100, suffix: '%' },
+      { label: 'Auth', value: 1, suffix: ' JWT' },
+      { label: 'Technologies', value: 9 },
+    ],
+    links: [
+      { label: 'Live App', href: 'https://supportnova-five.vercel.app/login', type: 'demo' },
+      { label: 'GitHub', href: 'https://github.com/Hamza200618', type: 'github' },
+    ],
+    status: 'production',
+    image: '/projects/supportnova.svg',
+    aiCapabilities: [
+      'Architected core FastAPI and SQLAlchemy services and designed PostgreSQL schemas for complaints, policies, rules and audit history.',
+      'Implemented JWT-based authentication and role-based access control across five user roles.',
+      'Built an AI layer where an LLM classifies complaints and drafts responses as structured JSON, grounded by semantic retrieval (SentenceTransformers embeddings + pgvector) over policy content.',
+      'Developed a deterministic Python validation layer that checks AI output against business rules and routes disagreements to human review.',
+      'Deployed the application to a live, publicly accessible environment.',
+    ],
+  },
   {
     title: 'ExamMate AI',
     category: 'education',
@@ -23,7 +74,7 @@ export const PRODUCTS: Product[] = [
     ],
     links: [
       { label: 'View Product', href: '/products/exammate-ai', type: 'read-more' },
-      { label: 'GitHub', href: 'https://github.com/', type: 'github' },
+      { label: 'GitHub', href: 'https://github.com/Hamza200618', type: 'github' },
     ],
     status: 'production',
     image: '/projects/home.png',
@@ -66,7 +117,7 @@ export const PRODUCTS: Product[] = [
       { label: 'DB Tables', value: 15 },
       { label: 'Technologies', value: 7 },
     ],
-    links: [{ label: 'GitHub', href: 'https://github.com/', type: 'github' }],
+    links: [{ label: 'GitHub', href: 'https://github.com/Hamza200618', type: 'github' }],
     status: 'completed',
     image: '/projects/smart.png',
   },
@@ -89,7 +140,7 @@ export const PRODUCTS: Product[] = [
       { label: 'Technologies', value: 5 },
     ],
     links: [
-      { label: 'GitHub', href: 'https://github.com/', type: 'github' },
+      { label: 'GitHub', href: 'https://github.com/Hamza200618', type: 'github' },
       { label: 'Live Demo', href: 'https://nexusai-company-portfolio-pjns.vercel.app', type: 'demo' },
     ],
     status: 'production',
@@ -115,7 +166,7 @@ export const PRODUCTS: Product[] = [
       { label: 'Technologies', value: 6 },
     ],
     links: [
-      { label: 'GitHub', href: 'https://github.com/', type: 'github' },
+      { label: 'GitHub', href: 'https://github.com/Hamza200618', type: 'github' },
       { label: 'Live Demo', href: 'https://hamza200618.github.io/Artora/', type: 'demo' },
     ],
     status: 'completed',
@@ -139,7 +190,7 @@ export const PRODUCTS: Product[] = [
       { label: 'DB Tables', value: 12 },
       { label: 'Technologies', value: 6 },
     ],
-    links: [{ label: 'GitHub', href: 'https://github.com/', type: 'github' }],
+    links: [{ label: 'GitHub', href: 'https://github.com/Hamza200618', type: 'github' }],
     status: 'completed',
     image: '/projects/care.png',
   },

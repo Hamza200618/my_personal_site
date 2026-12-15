@@ -1,21 +1,33 @@
 import type { TrustIndicator } from '@/types';
 
-/** Hero headline — split into lines for line-by-line animation. */
+/** Hero identity copy — aligned with the editorial reference layout. */
+export const HERO_GREETING = 'Hi I am';
+export const HERO_NAME = 'Syed Hamza Kamal';
+export const HERO_ROLE_TITLE = 'Full Stack & AI Developer';
+
+/** Hero headline — kept for compatibility & secondary views. */
 export const HERO_HEADLINE = [
-  'Building AI-Powered Software',
-  'That Solves Real Problems',
+  'Full Stack & AI',
+  'Developer',
 ] as const;
 
 /** Subtitle roles displayed under the headline. */
 export const HERO_ROLES = [
-  'AI & Full-Stack Developer',
-  'Co-Founder @ NexusAI',
-  'Cloud Computing Student',
+  'Project Coordinator & Freelancer @ DevIgniteStudio',
+  'Former AI & Full Stack Developer @ NexusAI',
+  'BS Cloud Computing Student',
 ] as const;
 
-/** Professional introduction — concise, focused on AI & full-stack. */
+/** Professional introduction — grounded in full-stack & AI delivery. */
 export const HERO_DESCRIPTION =
-  'I design and build intelligent full-stack applications that combine AI, machine learning, and modern cloud infrastructure — turning ambitious ideas into products people actually use.';
+  'Full Stack Developer with 2+ years of experience turning client briefs into shipped websites, automations, and apps across React, Node.js, Express, Flask, FastAPI, Flutter, MySQL, and PostgreSQL — with practical AI/LLM integration.';
+
+/** Hero stats bar — 3 key metrics displayed below the hero CTAs. */
+export const HERO_STATS = [
+  { value: '2+', label: 'Years Experience' },
+  { value: '10+', label: 'Delivered Projects' },
+  { value: '6+', label: 'Featured Products' },
+] as const;
 
 /** Trust indicator cards — quick visual proof of expertise. */
 export const TRUST_INDICATORS: TrustIndicator[] = [

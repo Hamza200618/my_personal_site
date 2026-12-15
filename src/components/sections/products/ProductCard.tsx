@@ -7,9 +7,9 @@ import { TechnologyBadges } from './TechnologyBadges';
 
 const statusStyles: Record<ProductStatus, string> = {
   production: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-  completed: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+  completed: 'bg-primary/15 text-primary border-primary/30',
   development: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-  research: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+  research: 'bg-zinc-500/15 text-zinc-300 border-zinc-500/30',
 };
 
 const statusLabels: Record<ProductStatus, string> = {
@@ -88,6 +88,22 @@ export function ProductCard({ product }: ProductCardProps) {
             ))}
           </div>
         </div>
+
+        {product.aiCapabilities && product.aiCapabilities.length > 0 && (
+          <div className="rounded-lg border border-border bg-white/[0.02] p-3.5">
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-primary">
+              Architecture &amp; Engineering Highlights
+            </p>
+            <ul className="space-y-1.5">
+              {product.aiCapabilities.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-xs leading-relaxed text-text-secondary">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <ProductMetrics metrics={product.metrics} />
 

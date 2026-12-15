@@ -29,7 +29,7 @@ export function Footer() {
                 {BRAND.fullName}
               </p>
               <p className="text-text-muted">
-                {BRAND.role} of {BRAND.company}
+                {BRAND.role} @ {BRAND.company}
               </p>
             </div>
           </div>
@@ -62,7 +62,7 @@ export function Footer() {
             © {year} {BRAND.fullName}. All rights reserved.
           </p>
           <p>
-            Built with <span className="text-primary">NexusAI</span>
+            Built by <span className="text-primary">{BRAND.fullName}</span>
           </p>
         </div>
       </div>

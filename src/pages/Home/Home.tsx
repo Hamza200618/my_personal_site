@@ -2,14 +2,15 @@ import { Seo } from '@/components/common/Seo';
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { Hero } from '@/components/sections/hero/Hero';
 import { TrustIndicators } from '@/components/sections/TrustIndicators';
-import { About } from '@/components/sections/about/About';
-import { TechStack } from '@/components/sections/tech/TechStack';
 import { Services } from '@/components/sections/services/Services';
+import { About } from '@/components/sections/about/About';
+import { HomePortfolioPreview } from '@/components/sections/products/HomePortfolioPreview';
+import { TechStack } from '@/components/sections/tech/TechStack';
 import { Profile } from '@/components/sections/profile/Profile';
 
 /**
  * Home — landing page.
- * Hero → Trust Indicators → About → Tech Stack → Services → Profile.
+ * Hero → Trust Indicators → Services → About → Portfolio Preview → Tech Stack → Profile.
  */
 export function Home() {
   return (
@@ -21,9 +22,10 @@ export function Home() {
       />
       <Hero />
       <TrustIndicators />
-      <About />
-      <TechStack />
       <Services />
+      <About />
+      <HomePortfolioPreview />
+      <TechStack />
       <Profile />
     </PageWrapper>
   );

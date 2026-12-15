@@ -67,38 +67,51 @@ export async function sendChatMessage(
   if (!reader) return { content: '', error: 'Unable to read the AI response stream.' };
 
   const decoder = new TextDecoder();
+  let buffer = '';
   let fullContent = '';
+
+  const processLine = (line: string) => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('data: ')) return;
+    const data = trimmed.slice(6);
+    if (data === '[DONE]') return;
+
+    try {
+      const parsed = JSON.parse(data) as StreamChunk;
+      const delta = parsed.choices?.[0]?.delta?.content;
+      if (delta) {
+        fullContent += delta;
+        onToken?.(delta);
+      }
+    } catch {
+      // Skip malformed JSON chunks.
+    }
+  };
 
   try {
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
 
-      const chunk = decoder.decode(value, { stream: true });
-      const lines = chunk.split('\n');
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
 
       for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed.startsWith('data: ')) continue;
-        const data = trimmed.slice(6);
-        if (data === '[DONE]') continue;
-
-        try {
-          const parsed = JSON.parse(data) as StreamChunk;
-          const delta = parsed.choices?.[0]?.delta?.content;
-          if (delta) {
-            fullContent += delta;
-            onToken?.(delta);
-          }
-        } catch {
-          // Skip malformed JSON chunks.
-        }
+        processLine(line);
       }
+    }
+    if (buffer.trim()) {
+      processLine(buffer);
     }
   } catch {
     // Connection dropped mid-stream — return whatever we have.
   } finally {
     reader.releaseLock();
+  }
+
+  if (!fullContent.trim()) {
+    return { content: '', error: 'The AI assistant returned an empty response. Please try again.' };
   }
 
   return { content: fullContent };

@@ -1,14 +1,14 @@
 {
   "name": "Syed Hamza Kamal",
-  "role": "AI & Full Stack Developer, Co-Founder of NexusAI",
-  "tagline": "Building AI-powered software that solves real problems",
+  "role": "Full Stack Developer, Project Coordinator & Freelancer at DevIgniteStudio (Former AI & Full Stack Developer at NexusAI, Feb 2026 - Jun 2026)",
+  "tagline": "Turning client briefs into shipped websites, automations, and apps end to end",
   "location": "Karachi, Pakistan",
   "languages": ["English (Professional)", "Urdu (Native)"],
-  "bio": "AI & Full-Stack Developer and Co-Founder of NexusAI. Building intelligent applications that combine AI, machine learning, and modern cloud infrastructure.",
+  "bio": "Full Stack Developer with 2+ years of experience in full stack development, working as a freelancer and now as Project Coordinator & Freelancer at DevIgniteStudio, with 10+ successfully delivered projects including restaurant and clinic websites, brand automations, and apps. Previously worked as AI & Full Stack Developer at NexusAI (Feb 2026 – Jun 2026) and led a 3-person team at the Alibaba Cloud AI Hackathon Pakistan 2026. Builds complete products across React, Node.js, Express, Flask, FastAPI, Flutter, and relational databases (MySQL, PostgreSQL), with practical AI/LLM integration (Claude, Groq, Gemini, OpenAI).",
   "contact": {
     "email": "syedhamzakamal48@gmail.com",
+    "whatsapp": "https://wa.me/923441212354",
     "github": "https://github.com/Hamza200618",
-    "linkedin": "https://www.linkedin.com/me?trk=p_mwlite_feed-secondary_nav",
-    "nexusai": "https://nexusai-company-portfolio-pjns.vercel.app"
+    "linkedin": "https://www.linkedin.com/me?trk=p_mwlite_feed-secondary_nav"
   }
 }

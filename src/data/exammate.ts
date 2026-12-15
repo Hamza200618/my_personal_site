@@ -7,7 +7,7 @@ export const EXAMMATE_HERO = {
     'An intelligent exam preparation platform that combines machine learning, OCR, and LLM integration to help students study smarter, evaluate answers automatically, and track progress with actionable analytics.',
   image: '/projects/home.png',
   buttons: [
-    { label: 'GitHub', href: 'https://github.com/', type: 'github' },
+    { label: 'GitHub', href: 'https://github.com/Hamza200618', type: 'github' },
     { label: 'Architecture', href: '#architecture', type: 'read-more' },
   ],
 } as const;
@@ -270,7 +270,7 @@ export const EXAMMATE_VIDEO = {
 export const EXAMMATE_GITHUB = {
   title: 'Open Source',
   subtitle: 'Explore the codebase on GitHub',
-  repoUrl: 'https://github.com/',
+  repoUrl: 'https://github.com/Hamza200618',
   repoName: 'exammate-ai',
   description:
     'The full ExamMate AI codebase is available on GitHub. Explore the architecture, ML pipelines, and AI integration patterns used to build the platform.',

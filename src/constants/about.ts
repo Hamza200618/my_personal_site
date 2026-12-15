@@ -3,21 +3,21 @@ import type { CoreValue, FocusArea, Statistic, TimelineItem } from '@/types';
 /** About section header. */
 export const ABOUT_HEADER = {
   title: 'About Me',
-  subtitle: 'Building AI-powered software through curiosity, engineering, and continuous learning.',
+  subtitle: 'Full Stack Developer turning client briefs into shipped websites, automations, and intelligent apps.',
 } as const;
 
-/** Founder story — professional narrative, not a resume repeat. */
+/** Professional narrative — grounded in real engineering and project delivery. */
 export const FOUNDER_STORY = [
-  'My journey into software began with a simple question: how do the apps I use every day actually work? That curiosity led me to programming, where I discovered that code is more than syntax — it is a way to think, to solve, and to create. What started as a fascination quickly became a discipline.',
-  'As I moved deeper into development, I found myself drawn to the intersection of artificial intelligence and full-stack engineering. I wanted to build systems that not only function but think — applications that learn, adapt, and deliver real value. This passion shaped my education in Cloud Computing and my hands-on work building AI-powered products.',
-  'That drive is what led me to co-found NexusAI. I believe the most meaningful technology is built by people who understand both the engineering and the human problem behind it. NexusAI is my way of turning that belief into products — intelligent software designed to solve real problems, not just demonstrate what is possible.',
-  'Today, I build with purpose: AI applications, machine learning systems, and full-stack platforms that are practical, scalable, and genuinely useful. Every project is an opportunity to learn something new, push the boundaries of what I can build, and create software that makes a difference.',
+  'My journey into software began with curiosity about how everyday web and mobile products work under the hood. Over the past 2+ years as a Full Stack Developer and freelancer, I have delivered 10+ production projects ranging from restaurant and clinic websites to brand automations and full-featured web and mobile applications.',
+  'I build complete end-to-end systems across React, Node.js, Express, Flask, FastAPI, Flutter, and relational databases (MySQL and PostgreSQL) — covering authentication, role-based access control, third-party API integrations, and live cloud deployment.',
+  'From February 2026 to June 2026, I worked as an AI & Full Stack Developer at NexusAI, contributing to AI-powered platforms, intelligent automations, and custom software solutions. I also led a 3-person team at the Alibaba Cloud AI Hackathon Pakistan 2026.',
+  'Today, I work as a Project Coordinator & Freelancer at DevIgniteStudio, coordinating client deliveries and engineering full-stack products while adding practical AI/LLM integration (Claude, Groq, Gemini, OpenAI, RAG, and pgvector) wherever intelligence creates real value.',
 ] as const;
 
 /** Professional summary card data. */
 export const PROFESSIONAL_SUMMARY = {
-  role: 'AI & Full Stack Developer',
-  position: 'Co-Founder @ NexusAI',
+  role: 'Full Stack Developer',
+  position: 'Project Coordinator & Freelancer @ DevIgniteStudio',
   education: 'BS Cloud Computing',
   diploma: 'ACCPAI – Aptech',
   languages: ['English', 'Urdu'],
@@ -26,12 +26,12 @@ export const PROFESSIONAL_SUMMARY = {
 
 /** Animated statistics. */
 export const STATISTICS: Statistic[] = [
-  { value: 15, suffix: '+', label: 'AI Projects', icon: 'rocket' },
-  { value: 20, suffix: '+', label: 'Web Applications', icon: 'globe' },
-  { value: 12, suffix: '+', label: 'Technologies', icon: 'layers' },
-  { value: 8, suffix: '+', label: 'Certificates', icon: 'award' },
-  { value: 4, suffix: '+', label: 'Years Learning', icon: 'book' },
-  { value: 3, suffix: '+', label: 'Products Built', icon: 'box' },
+  { value: 2, suffix: '+', label: 'Years Experience', icon: 'book' },
+  { value: 10, suffix: '+', label: 'Delivered Projects', icon: 'globe' },
+  { value: 6, suffix: '+', label: 'Featured Products', icon: 'rocket' },
+  { value: 5, suffix: '+', label: 'Certificates', icon: 'award' },
+  { value: 30, suffix: '+', label: 'Skills & Tools', icon: 'layers' },
+  { value: 3, suffix: '', label: 'Hackathon Team Led', icon: 'box' },
 ] as const;
 
 /** Core values. */
@@ -95,15 +95,15 @@ export const TIMELINE: TimelineItem[] = [
     icon: 'trophy',
   },
   {
-    title: 'ExamMate AI',
-    period: '2024',
-    description: 'Built an AI-powered exam preparation platform, my first major AI product.',
+    title: 'AI & Full Stack @ NexusAI',
+    period: 'Feb 2026 – Jun 2026',
+    description: 'Built AI-powered platforms, intelligent workflows, and full-stack software solutions.',
     icon: 'brain',
   },
   {
-    title: 'Co-Founded NexusAI',
-    period: '2025',
-    description: 'Launched NexusAI to build intelligent products that solve real problems.',
+    title: 'DevIgniteStudio',
+    period: '2026 – Present',
+    description: 'Project Coordinator & Freelancer delivering client websites, automations, and apps end to end.',
     icon: 'rocket',
   },
 ] as const;

@@ -16,7 +16,7 @@ import { Philosophy } from './Philosophy';
  */
 export function About() {
   return (
-    <Section aria-label="About me" className="relative overflow-hidden">
+    <Section id="about" aria-label="About me" className="relative overflow-hidden">
       {/* Subtle background glow for consistency with hero */}
       <div aria-hidden="true" className="absolute inset-0">
         <div className="absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-primary/5 blur-[120px]" />

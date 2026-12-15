@@ -2,7 +2,13 @@ import { SYSTEM_PROMPT } from './lib/systemPrompt.js';
 import { buildPromptContext } from './lib/buildContext.js';
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = process.env.GROQ_MODEL ?? 'groq/compound-mini';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
+const FALLBACK_GROQ_MODELS = [
+  'openai/gpt-oss-20b',
+  'qwen/qwen3.8-27b',
+  'openai/gpt-oss-120b',
+  'llama-3.3-70b-versatile',
+];
 const TIMEOUT_MS = 28_000;
 const MAX_MESSAGES = 24;
 const MAX_CONTENT_LENGTH = 4000;
@@ -111,12 +117,13 @@ export default async function handler(req, res) {
     } catch {
       knowledgeLoaded = false;
     }
+    const configuredModel = (process.env.GROQ_MODEL ?? '').trim() || DEFAULT_GROQ_MODEL;
     writeJson(res, 200, {
       status: 'ok',
       service: 'Hamza AI /api/chat',
       runtime: 'nodejs',
       nodeVersion: process.version,
-      model: GROQ_MODEL,
+      model: configuredModel,
       groqConfigured: Boolean((process.env.GROQ_API_KEY ?? '').trim()),
       knowledgeLoaded,
     });
@@ -174,7 +181,10 @@ export default async function handler(req, res) {
   // Build the system prompt + knowledge context entirely on the server.
   let systemMessage;
   try {
-    systemMessage = `${SYSTEM_PROMPT}\n\n${buildPromptContext()}`;
+    const context = buildPromptContext();
+    systemMessage = SYSTEM_PROMPT.includes('{context}')
+      ? SYSTEM_PROMPT.replace('{context}', context)
+      : `${SYSTEM_PROMPT}\n\n${context}`;
   } catch {
     writeJson(res, 500, { error: 'The knowledge base could not be loaded.' });
     return;
@@ -185,28 +195,42 @@ export default async function handler(req, res) {
     ...messages,
   ];
 
+  const envModel = (process.env.GROQ_MODEL ?? '').trim();
+  const candidateModels = Array.from(
+    new Set([envModel, ...FALLBACK_GROQ_MODELS].filter(Boolean)),
+  );
+
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
   const abortOnClose = () => controller.abort();
   req.on('close', abortOnClose);
 
   let upstream;
+  let lastStatus = 502;
   try {
-    upstream = await fetch(GROQ_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        messages: groqMessages,
-        temperature: 0.7,
-        max_tokens: 1024,
-        stream: true,
-      }),
-      signal: controller.signal,
-    });
+    for (const model of candidateModels) {
+      upstream = await fetch(GROQ_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: groqMessages,
+          temperature: 0.7,
+          max_tokens: 1024,
+          stream: true,
+        }),
+        signal: controller.signal,
+      });
+
+      if (upstream.ok) break;
+      lastStatus = upstream.status;
+      console.error(`[api/chat] Groq model "${model}" returned HTTP ${upstream.status}.`);
+      // Retry with fallback model only if the model is unavailable/unsupported (400/404)
+      if (upstream.status !== 404 && upstream.status !== 400) break;
+    }
   } catch {
     clearTimeout(timeoutId);
     req.removeListener('close', abortOnClose);
@@ -215,13 +239,10 @@ export default async function handler(req, res) {
   }
 
   // Non-OK upstream: map to a safe, generic client message. Never relay upstream error bodies.
-  if (!upstream.ok) {
+  if (!upstream || !upstream.ok) {
     clearTimeout(timeoutId);
     req.removeListener('close', abortOnClose);
-    // Log only the status code for debugging (401/403 = bad key, 429 = rate
-    // limit, 5xx = Groq incident). The upstream body is never logged or sent.
-    console.error(`[api/chat] Groq API returned HTTP ${upstream.status}.`);
-    const mapped = errorFromGroqStatus(upstream.status);
+    const mapped = errorFromGroqStatus(lastStatus);
     writeJson(res, mapped.status, { error: mapped.message });
     return;
   }

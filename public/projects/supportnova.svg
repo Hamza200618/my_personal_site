@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121212" />
+      <stop offset="55%" stop-color="#181818" />
+      <stop offset="100%" stop-color="#141414" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 140) rotate(35) scale(480 320)">
+      <stop offset="0%" stop-color="#FD6F00" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FD6F00" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 540) rotate(180) scale(420 260)">
+      <stop offset="0%" stop-color="#FF8C2E" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FF8C2E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FD6F00" />
+      <stop offset="100%" stop-color="#FF922B" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#glow1)" />
+  <rect width="1200" height="675" fill="url(#glow2)" />
+
+  <!-- Subtle grid -->
+  <g opacity="0.06" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="135" x2="1200" y2="135" />
+    <line x1="0" y1="270" x2="1200" y2="270" />
+    <line x1="0" y1="405" x2="1200" y2="405" />
+    <line x1="0" y1="540" x2="1200" y2="540" />
+    <line x1="240" y1="0" x2="240" y2="675" />
+    <line x1="480" y1="0" x2="480" y2="675" />
+    <line x1="720" y1="0" x2="720" y2="675" />
+    <line x1="960" y1="0" x2="960" y2="675" />
+  </g>
+
+  <!-- App Frame -->
+  <rect x="72" y="58" width="1056" height="559" rx="20" fill="#1B1B1B" stroke="#FFFFFF" stroke-opacity="0.1" />
+
+  <!-- Top bar -->
+  <rect x="72" y="58" width="1056" height="56" rx="20" fill="#202020" />
+  <rect x="72" y="94" width="1056" height="20" fill="#202020" />
+  <line x1="72" y1="114" x2="1128" y2="114" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <circle cx="106" cy="86" r="6" fill="#FF5F56" />
+  <circle cx="128" cy="86" r="6" fill="#FFBD2E" />
+  <circle cx="150" cy="86" r="6" fill="#27C93F" />
+
+  <!-- Brand title in frame -->
+  <rect x="190" y="75" width="22" height="22" rx="6" fill="url(#orangeGrad)" />
+  <text x="222" y="91" fill="#FEFEFE" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">SupportNova AI</text>
+  <rect x="355" y="76" width="118" height="20" rx="10" fill="#FD6F00" fill-opacity="0.16" stroke="#FD6F00" stroke-opacity="0.4" />
+  <text x="414" y="90" text-anchor="middle" fill="#FD6F00" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600">RBAC · 5 ROLES</text>
+
+  <rect x="920" y="75" width="176" height="22" rx="11" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.4" />
+  <circle cx="936" cy="86" r="4" fill="#10B981" />
+  <text x="1014" y="90" text-anchor="middle" fill="#34D399" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600">pgvector + Rules Engine</text>
+
+  <!-- Left column: Complaint Input + Semantic Retrieval -->
+  <rect x="104" y="142" width="320" height="210" rx="14" fill="#151515" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <text x="126" y="172" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1">INCOMING COMPLAINT</text>
+  <text x="126" y="200" fill="#FEFEFE" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Billing Discrepancy #4821</text>
+  <rect x="126" y="218" width="276" height="10" rx="5" fill="#2A2A2A" />
+  <rect x="126" y="238" width="240" height="10" rx="5" fill="#2A2A2A" />
+  <rect x="126" y="258" width="190" height="10" rx="5" fill="#2A2A2A" />
+  <rect x="126" y="294" width="132" height="32" rx="8" fill="#FD6F00" fill-opacity="0.16" stroke="#FD6F00" stroke-opacity="0.4" />
+  <text x="192" y="314" text-anchor="middle" fill="#FD6F00" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">JWT Authenticated</text>
+
+  <rect x="104" y="374" width="320" height="212" rx="14" fill="#151515" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <text x="126" y="404" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1">SEMANTIC POLICY RETRIEVAL</text>
+  <rect x="126" y="424" width="276" height="44" rx="8" fill="#1E1E1E" stroke="#FD6F00" stroke-opacity="0.35" />
+  <text x="140" y="445" fill="#FEFEFE" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Policy §4.2 — Refund Threshold</text>
+  <text x="140" y="460" fill="#FD6F00" font-family="Inter, system-ui, sans-serif" font-size="11">pgvector cosine similarity: 0.94</text>
+  <rect x="126" y="480" width="276" height="44" rx="8" fill="#1E1E1E" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <text x="140" y="501" fill="#FEFEFE" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Policy §7.1 — Escalation SLA</text>
+  <text x="140" y="516" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11">SentenceTransformers embedding</text>
+  <text x="126" y="560" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11">PostgreSQL + SQLAlchemy ORM</text>
+
+  <!-- Center column: LLM Structured JSON Classification -->
+  <rect x="452" y="142" width="332" height="444" rx="14" fill="#151515" stroke="#FD6F00" stroke-opacity="0.35" />
+  <text x="476" y="174" fill="#FD6F00" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">LLM STRUCTURED JSON OUTPUT</text>
+  <text x="476" y="198" fill="#FEFEFE" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Claude / Gemini Grounded Draft</text>
+
+  <rect x="476" y="218" width="284" height="240" rx="10" fill="#101010" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <text x="494" y="246" fill="#959595" font-family="monospace" font-size="12">{</text>
+  <text x="510" y="270" fill="#FF8C2E" font-family="monospace" font-size="12">"category":</text>
+  <text x="604" y="270" fill="#E5E7EB" font-family="monospace" font-size="12">"billing_refund",</text>
+  <text x="510" y="294" fill="#FF8C2E" font-family="monospace" font-size="12">"severity":</text>
+  <text x="604" y="294" fill="#FBBF24" font-family="monospace" font-size="12">"high",</text>
+  <text x="510" y="318" fill="#FF8C2E" font-family="monospace" font-size="12">"policy_ref":</text>
+  <text x="612" y="318" fill="#34D399" font-family="monospace" font-size="12">"§4.2",</text>
+  <text x="510" y="342" fill="#FF8C2E" font-family="monospace" font-size="12">"auto_approve":</text>
+  <text x="630" y="342" fill="#34D399" font-family="monospace" font-size="12">false,</text>
+  <text x="510" y="366" fill="#FF8C2E" font-family="monospace" font-size="12">"confidence":</text>
+  <text x="618" y="366" fill="#E5E7EB" font-family="monospace" font-size="12">0.93,</text>
+  <text x="510" y="390" fill="#FF8C2E" font-family="monospace" font-size="12">"draft":</text>
+  <text x="576" y="390" fill="#9CA3AF" font-family="monospace" font-size="12">"Verified claim..."</text>
+  <text x="494" y="416" fill="#959595" font-family="monospace" font-size="12">}</text>
+
+  <!-- Tech pills -->
+  <rect x="476" y="478" width="84" height="28" rx="14" fill="#202020" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <text x="518" y="496" text-anchor="middle" fill="#D4D4D4" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500">FastAPI</text>
+  <rect x="570" y="478" width="98" height="28" rx="14" fill="#202020" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <text x="619" y="496" text-anchor="middle" fill="#D4D4D4" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500">PostgreSQL</text>
+  <rect x="678" y="478" width="82" height="28" rx="14" fill="#202020" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <text x="719" y="496" text-anchor="middle" fill="#D4D4D4" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500">pgvector</text>
+
+  <rect x="476" y="522" width="284" height="42" rx="10" fill="url(#orangeGrad)" />
+  <text x="618" y="548" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Validate Against Business Rules →</text>
+
+  <!-- Right column: Deterministic Python Validation + Human Review + Audit -->
+  <rect x="812" y="142" width="284" height="240" rx="14" fill="#151515" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <text x="836" y="172" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PYTHON RULE VALIDATOR</text>
+  <rect x="836" y="192" width="236" height="46" rx="8" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.35" />
+  <text x="852" y="213" fill="#34D399" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">✓ Policy Citation Verified</text>
+  <text x="852" y="229" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11">Matches §4.2 grounded context</text>
+
+  <rect x="836" y="250" width="236" height="46" rx="8" fill="#FD6F00" fill-opacity="0.12" stroke="#FD6F00" stroke-opacity="0.4" />
+  <text x="852" y="271" fill="#FD6F00" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">! Rule Disagreement Flagged</text>
+  <text x="852" y="287" fill="#C4C4C4" font-family="Inter, system-ui, sans-serif" font-size="11">Routed to Human Review Queue</text>
+
+  <rect x="836" y="308" width="236" height="52" rx="8" fill="#1E1E1E" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <text x="852" y="330" fill="#FEFEFE" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Audit Trail Logged</text>
+  <text x="852" y="347" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11">Immutable history in PostgreSQL</text>
+
+  <rect x="812" y="404" width="284" height="182" rx="14" fill="#151515" stroke="#FFFFFF" stroke-opacity="0.08" />
+  <text x="836" y="434" fill="#959595" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1">5-ROLE ACCESS CONTROL</text>
+  <rect x="836" y="452" width="112" height="28" rx="6" fill="#222222" />
+  <text x="892" y="470" text-anchor="middle" fill="#D4D4D4" font-family="Inter, system-ui, sans-serif" font-size="11">Customer</text>
+  <rect x="960" y="452" width="112" height="28" rx="6" fill="#222222" />
+  <text x="1016" y="470" text-anchor="middle" fill="#D4D4D4" font-family="Inter, system-ui, sans-serif" font-size="11">Support Agent</text>
+  <rect x="836" y="490" width="112" height="28" rx="6" fill="#222222" />
+  <text x="892" y="508" text-anchor="middle" fill="#D4D4D4" font-family="Inter, system-ui, sans-serif" font-size="11">Reviewer</text>
+  <rect x="960" y="490" width="112" height="28" rx="6" fill="#222222" />
+  <text x="1016" y="508" text-anchor="middle" fill="#D4D4D4" font-family="Inter, system-ui, sans-serif" font-size="11">Policy Manager</text>
+  <rect x="836" y="528" width="236" height="28" rx="6" fill="#FD6F00" fill-opacity="0.16" stroke="#FD6F00" stroke-opacity="0.35" />
+  <text x="954" y="546" text-anchor="middle" fill="#FD6F00" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">Admin · Full Audit &amp; Rules Control</text>
+</svg>

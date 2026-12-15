@@ -7,32 +7,32 @@
    Dark mode is the default foundation.
    ========================================= */
 :root {
-  /* Core palette */
-  --color-background: #0f172a;
-  --color-secondary: #111827;
-  --color-primary: #2563eb;
-  --color-accent: #7c3aed;
-  --color-surface: #1e293b;
-  --color-border: rgba(148, 163, 184, 0.12);
+  /* Core palette — charcoal & signature orange */
+  --color-background: #121212;
+  --color-secondary: #181818;
+  --color-primary: #fd6f00;
+  --color-accent: #ff8c2e;
+  --color-surface: #1e1e1e;
+  --color-border: rgba(255, 255, 255, 0.08);
 
   /* Text */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #d1d5db;
-  --color-text-muted: #9ca3af;
+  --color-text-primary: #fefefe;
+  --color-text-secondary: #c4c4c4;
+  --color-text-muted: #959595;
 }
 
 /* Light theme — future-proofed, but dark remains default */
 :root[data-theme='light'] {
-  --color-background: #f8fafc;
-  --color-secondary: #f1f5f9;
-  --color-primary: #2563eb;
-  --color-accent: #7c3aed;
+  --color-background: #fafafa;
+  --color-secondary: #f4f4f5;
+  --color-primary: #e46400;
+  --color-accent: #fd6f00;
   --color-surface: #ffffff;
-  --color-border: rgba(15, 23, 42, 0.1);
+  --color-border: rgba(18, 18, 18, 0.1);
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #374151;
-  --color-text-muted: #6b7280;
+  --color-text-primary: #121212;
+  --color-text-secondary: #3f3f46;
+  --color-text-muted: #71717a;
 }
 
 /* =========================================
@@ -52,7 +52,7 @@
   }
 
   ::selection {
-    background-color: rgba(37, 99, 235, 0.3);
+    background-color: rgba(253, 111, 0, 0.3);
     color: #ffffff;
   }
 
@@ -67,12 +67,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.3);
+    background: rgba(255, 255, 255, 0.18);
     border-radius: 8px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(37, 99, 235, 0.5);
+    background: rgba(253, 111, 0, 0.55);
   }
 
   /* Focus states — accessibility */

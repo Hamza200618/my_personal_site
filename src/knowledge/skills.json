@@ -1,61 +1,56 @@
 {
   "skills": {
-    "aiMachineLearning": [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "NLP",
-      "OCR",
-      "Prompt Engineering",
-      "LLM Integration",
-      "Claude AI",
-      "Groq"
-    ],
-    "mlFrameworks": [
-      "Python",
-      "scikit-learn",
-      "TensorFlow",
-      "PyTorch",
-      "Sentence Transformers",
-      "spaCy",
-      "NLTK"
-    ],
     "frontend": [
-      "React",
-      "TypeScript",
+      "React.js",
       "JavaScript",
       "HTML5",
       "CSS3",
-      "Tailwind CSS",
       "Bootstrap",
+      "jQuery",
       "Responsive Design"
     ],
-    "backend": [
+    "mobile": [
+      "Flutter",
+      "Dart"
+    ],
+    "backendAndApis": [
+      "Node.js",
+      "Express.js",
       "Flask",
-      "REST APIs",
-      "Authentication",
-      "JWT",
-      "SQLAlchemy"
+      "FastAPI",
+      "REST API Design",
+      "SQLAlchemy",
+      "Authentication (JWT)",
+      "Role-Based Access Control",
+      "Third-Party API Integration"
     ],
-    "database": [
+    "databases": [
       "MySQL",
-      "SQL Server",
-      "Database Design",
-      "Relational Databases"
+      "PostgreSQL",
+      "Relational Database Design",
+      "pgvector"
     ],
-    "cloudDeployment": [
-      "Render",
-      "Vercel",
-      "GitHub",
-      "GitHub Actions",
-      "Firebase (Future)",
-      "Azure (Learning)"
+    "languages": [
+      "JavaScript",
+      "Python",
+      "SQL",
+      "PHP",
+      "Dart"
     ],
-    "tools": [
-      "VS Code",
+    "aiIntegration": [
+      "LLM APIs (Claude, Groq, Gemini, OpenAI)",
+      "RAG",
+      "Embeddings",
+      "OCR",
+      "scikit-learn"
+    ],
+    "toolsAndPractices": [
       "Git",
-      "GitHub Desktop",
-      "Postman",
-      "Figma (Basic)"
+      "GitHub",
+      "Testing",
+      "Debugging",
+      "Modular Architecture",
+      "Deployment"
     ]
   }
 }

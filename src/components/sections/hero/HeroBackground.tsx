@@ -1,64 +1,34 @@
 import { motion } from 'framer-motion';
 
 /**
- * HeroBackground — deep dark gradient with subtle animated elements.
- * Composed of:
- *  - Base gradient
- *  - Two soft glowing blur circles (slow drift)
- *  - A faint animated grid pattern
- *  - A subtle radial vignette
- * Pure CSS + Framer Motion only — no heavy canvas or particles.
+ * HeroBackground — matte charcoal background with subtle warm orange ambient glow.
+ * Mirrors the editorial reference aesthetic: clean, warm, and focused.
  */
 export function HeroBackground() {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-      {/* Base gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-[#0b1220] to-background" />
+      {/* Matte charcoal base */}
+      <div className="absolute inset-0 bg-[#121212]" />
 
-      {/* Soft glow — top-left (blue) */}
+      {/* Warm subtle orange aura behind hero headline */}
       <motion.div
-        className="absolute -top-32 -left-32 h-[480px] w-[480px] rounded-full bg-primary/20 blur-[120px]"
+        className="absolute left-[4%] top-[14%] h-[420px] w-[520px] rounded-full bg-primary/[0.08] blur-[140px]"
         animate={{
-          x: [0, 40, 0],
-          y: [0, 30, 0],
+          opacity: [0.7, 1, 0.7],
+          scale: [1, 1.05, 1],
         }}
         transition={{
-          duration: 18,
+          duration: 12,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
       />
 
-      {/* Soft glow — bottom-right (accent) */}
-      <motion.div
-        className="absolute -bottom-40 -right-32 h-[520px] w-[520px] rounded-full bg-accent/20 blur-[130px]"
-        animate={{
-          x: [0, -40, 0],
-          y: [0, -30, 0],
-        }}
-        transition={{
-          duration: 22,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
+      {/* Secondary warm spotlight behind portrait */}
+      <div className="absolute right-[8%] top-[18%] h-[460px] w-[460px] rounded-full bg-primary/[0.05] blur-[150px]" />
 
-      {/* Subtle animated grid pattern */}
-      <motion.div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-          maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
-        }}
-        animate={{ backgroundPosition: ['0px 0px', '0px 56px'] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-      />
-
-      {/* Radial vignette for depth */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(15,23,42,0.6)_100%)]" />
+      {/* Subtle radial vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(0,0,0,0.45)_100%)]" />
     </div>
   );
 }

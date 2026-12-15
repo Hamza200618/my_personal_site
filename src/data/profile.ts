@@ -11,33 +11,48 @@ import type {
 /** Professional experience. */
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    role: 'Co-Founder',
-    company: 'NexusAI',
+    role: 'Project Coordinator & Freelancer',
+    company: 'DevIgniteStudio',
     period: '2026 – Present',
     description:
-      'Leading the development of AI-powered applications, intelligent automation systems, chatbots, CRM platforms, and custom software solutions.',
+      'Coordinating client project deliveries and engineering end-to-end websites, brand automations, and full-stack web and mobile applications across React, Node.js, Express, Flask, FastAPI, and Flutter.',
+    highlights: [
+      'Project Coordination',
+      'End-to-End Product Delivery',
+      'Full Stack & Mobile Apps',
+      'Brand Automations',
+      'Third-Party API Integration',
+    ],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'FastAPI', 'Flutter', 'PostgreSQL'],
+  },
+  {
+    role: 'AI & Full Stack Developer',
+    company: 'NexusAI',
+    period: 'Feb 2026 – Jun 2026',
+    description:
+      'Built AI-powered applications, intelligent automation systems, chatbots, and full-stack software solutions combining modern backend services with practical LLM integrations.',
     highlights: [
       'AI Product Development',
       'Full Stack Development',
       'Technical Architecture',
-      'Client Solutions',
+      'LLM & RAG Integration',
       'Team Collaboration',
     ],
-    technologies: ['Python', 'Flask', 'React', 'TypeScript', 'Claude AI', 'MySQL'],
+    technologies: ['Python', 'Flask', 'FastAPI', 'React.js', 'Claude API', 'MySQL'],
   },
   {
     role: 'Freelance Full Stack Developer',
     company: 'Independent Clients',
-    period: '2024 – Present',
+    period: '2024 – Present (2+ Years)',
     description:
-      'Designed and developed responsive websites, AI-powered applications, Flask backends, and database-driven systems for independent clients.',
+      'Delivered 10+ client projects including restaurant and clinic websites, brand automations, authentication and RBAC systems, and database-driven web applications.',
     highlights: [
-      'Responsive Web Design',
-      'AI-Powered Applications',
-      'Flask Backend Development',
-      'Database Design',
+      '10+ Delivered Projects',
+      'Restaurant & Clinic Websites',
+      'Authentication & RBAC',
+      'Relational Database Design',
     ],
-    technologies: ['Flask', 'React', 'MySQL', 'JavaScript', 'Tailwind CSS', 'REST APIs'],
+    technologies: ['React.js', 'Node.js', 'Flask', 'MySQL', 'PostgreSQL', 'Bootstrap'],
   },
 ];
 
@@ -125,9 +140,14 @@ export const ACHIEVEMENTS: Achievement[] = [
     icon: 'trophy',
   },
   {
-    title: 'Co-Founder of NexusAI',
-    description: 'Co-founded NexusAI to build intelligent AI-powered software solutions.',
+    title: 'Alibaba Cloud AI Hackathon Pakistan 2026',
+    description: 'Led a 3-person engineering team at the Alibaba Cloud AI Hackathon Pakistan 2026.',
     icon: 'rocket',
+  },
+  {
+    title: '10+ Delivered Client Projects',
+    description: 'Shipped restaurant & clinic websites, brand automations, and full-stack apps over 2+ years.',
+    icon: 'globe',
   },
   {
     title: 'Built ExamMate AI',
@@ -187,9 +207,19 @@ export const JOURNEY_TIMELINE: JourneyMilestone[] = [
     description: 'Began BS in Cloud Computing at Sir Syed University.',
   },
   {
+    year: 'Feb – Jun 2026',
+    title: 'AI & Full Stack Developer @ NexusAI',
+    description: 'Built AI-powered applications, intelligent workflows, and full-stack software solutions.',
+  },
+  {
     year: '2026',
-    title: 'Co-Founded NexusAI',
-    description: 'Launched NexusAI to build intelligent AI-powered software.',
+    title: 'Alibaba Cloud AI Hackathon Pakistan',
+    description: 'Led a 3-person team at the Alibaba Cloud AI Hackathon Pakistan 2026.',
+  },
+  {
+    year: '2026',
+    title: 'Project Coordinator & Freelancer @ DevIgniteStudio',
+    description: 'Coordinating and delivering client websites, brand automations, and apps end to end.',
   },
   {
     year: '2026',

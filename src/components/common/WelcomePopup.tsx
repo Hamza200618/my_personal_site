@@ -59,7 +59,7 @@ export function WelcomePopup() {
             </div>
 
             <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-              Ask about my skills, projects, experience, or ExamMate AI.
+              Ask about my skills, SupportNova AI, ExamMate AI, or experience.
             </p>
           </div>
         </motion.div>

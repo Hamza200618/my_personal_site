@@ -32,7 +32,7 @@ const cardVariants = {
  */
 export function Services() {
   return (
-    <Section aria-label="What I build" className="relative overflow-hidden">
+    <Section id="services" aria-label="What I build" className="relative overflow-hidden">
       {/* Subtle background glow */}
       <div aria-hidden="true" className="absolute inset-0">
         <div className="absolute left-0 top-1/3 h-[400px] w-[500px] rounded-full bg-primary/5 blur-[120px]" />

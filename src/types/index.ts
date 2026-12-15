@@ -82,7 +82,7 @@ export interface FocusArea {
 export interface TechnologyCategory {
   title: string;
   description: string;
-  icon: 'cpu' | 'server' | 'layout' | 'database' | 'cloud' | 'wrench';
+  icon: 'cpu' | 'server' | 'layout' | 'database' | 'cloud' | 'wrench' | 'smartphone' | 'code';
   technologies: string[];
 }
 

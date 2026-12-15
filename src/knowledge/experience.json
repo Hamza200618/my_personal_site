@@ -1,17 +1,25 @@
 {
   "experience": [
     {
-      "role": "Co-Founder",
-      "company": "NexusAI",
+      "role": "Project Coordinator & Freelancer",
+      "company": "DevIgniteStudio",
       "period": "2026 - Present",
-      "description": "Leading the development of AI-powered applications, intelligent automation systems, chatbots, CRM platforms, and custom software solutions.",
-      "highlights": ["AI Product Development", "Full Stack Development", "Technical Architecture", "Client Solutions", "Team Collaboration"]
+      "description": "Coordinating client deliveries and building complete full-stack websites, brand automations, and web/mobile apps end to end across React, Node.js, Express, Flask, FastAPI, Flutter, MySQL, and PostgreSQL.",
+      "highlights": ["Project Coordination", "End-to-End Product Delivery", "Brand Automations", "Full Stack & Mobile Apps", "Third-Party API Integration"]
+    },
+    {
+      "role": "AI & Full Stack Developer",
+      "company": "NexusAI",
+      "period": "February 2026 - June 2026",
+      "description": "Worked as an AI & Full Stack Developer building AI-powered applications, intelligent automation systems, chatbots, and full-stack software solutions.",
+      "highlights": ["AI Product Development", "Full Stack Development", "Technical Architecture", "LLM & RAG Integration", "Team Collaboration"]
     },
     {
       "role": "Freelance Full Stack Developer",
       "company": "Independent Clients",
-      "period": "2024 - Present",
-      "description": "Designed and developed responsive websites, AI-powered applications, Flask backends, and database-driven systems for independent clients."
+      "period": "2024 - Present (2+ Years)",
+      "description": "10+ successfully delivered projects including restaurant and clinic websites, brand automations, authentication and RBAC systems, and relational database-driven applications.",
+      "highlights": ["10+ Delivered Projects", "Restaurant & Clinic Websites", "Authentication & RBAC", "Relational Database Design"]
     }
   ]
 }

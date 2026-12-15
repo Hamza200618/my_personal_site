@@ -36,7 +36,7 @@ export function Timeline() {
       <Container className="relative z-10">
         <SectionTitle
           title="Career Journey"
-          subtitle="A timeline of milestones from matriculation to co-founding NexusAI."
+          subtitle="A timeline of milestones from matriculation to coordinating projects at DevIgniteStudio."
           align="center"
         />
         <motion.ol

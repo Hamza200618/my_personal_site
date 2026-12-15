@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Cloud, Cpu, Database, Layout, Server, Wrench } from 'lucide-react';
+import { Cloud, Code2, Cpu, Database, Layout, Server, Smartphone, Wrench } from 'lucide-react';
 import type { TechnologyCategory } from '@/types';
 import { TechnologyChip } from './TechnologyChip';
 
@@ -10,6 +10,8 @@ const iconMap = {
   database: Database,
   cloud: Cloud,
   wrench: Wrench,
+  smartphone: Smartphone,
+  code: Code2,
 } as const;
 
 interface CategoryCardProps {

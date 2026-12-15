@@ -1,6 +1,22 @@
 {
   "projects": [
     {
+      "name": "SupportNova AI",
+      "type": "AI Complaint Resolution & Policy Compliance Platform",
+      "status": "Production",
+      "description": "An AI-powered complaint classification and response platform built with FastAPI, PostgreSQL, pgvector, SQLAlchemy, and Claude/Gemini APIs with deterministic Python rule validation and 5-role RBAC.",
+      "technologies": ["Python", "FastAPI", "PostgreSQL", "pgvector", "SQLAlchemy", "Claude API", "Gemini API", "SentenceTransformers", "JWT"],
+      "features": ["5-Role RBAC", "JWT Authentication", "pgvector Semantic Retrieval", "Structured JSON LLM Output", "Deterministic Rule Validation", "Human Review Routing", "Audit History"],
+      "highlights": [
+        "Architected core FastAPI and SQLAlchemy services and designed PostgreSQL schemas for complaints, policies, rules and audit history",
+        "Implemented JWT-based authentication and role-based access control across five user roles",
+        "Built an AI layer where an LLM classifies complaints and drafts responses as structured JSON, grounded by semantic retrieval (SentenceTransformers embeddings + pgvector) over policy content",
+        "Developed a deterministic Python validation layer that checks AI output against business rules and routes disagreements to human review",
+        "Deployed the application to a live, publicly accessible environment"
+      ],
+      "link": "https://supportnova-five.vercel.app/login"
+    },
+    {
       "name": "ExamMate AI",
       "type": "AI-Powered Exam Preparation Platform",
       "status": "Production Ready",

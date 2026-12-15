@@ -71,7 +71,7 @@ export function useChat({ onError }: UseChatOptions = {}) {
     setMessages([
       {
         role: 'assistant',
-        content: 'Hello! I am Hamza AI. Ask me anything about Syed Hamza Kamal, NexusAI, or my portfolio.',
+        content: 'Hello! I am Hamza AI. Ask me anything about Syed Hamza Kamal, his experience, or his portfolio.',
       },
     ]);
   }, []);

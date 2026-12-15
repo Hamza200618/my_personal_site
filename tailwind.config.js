@@ -52,9 +52,9 @@ export default {
         },
       },
       boxShadow: {
-        glow: '0 0 20px rgba(37, 99, 235, 0.15)',
-        'glow-accent': '0 0 20px rgba(124, 58, 237, 0.15)',
-        card: '0 4px 24px rgba(0, 0, 0, 0.2)',
+        glow: '0 0 24px rgba(253, 111, 0, 0.22)',
+        'glow-accent': '0 0 24px rgba(255, 140, 46, 0.22)',
+        card: '0 10px 32px rgba(0, 0, 0, 0.45)',
       },
       backdropBlur: {
         xs: '2px',

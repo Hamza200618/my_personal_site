@@ -8,6 +8,9 @@ export const CONTACT_HERO = {
 
 } as const;
 
+/** WhatsApp direct link for contact form submissions. */
+export const WHATSAPP_BASE_URL = 'https://wa.me/923441212354';
+
 /** Contact methods. */
 export const CONTACT_METHODS: ContactMethod[] = [
   {
@@ -17,9 +20,9 @@ export const CONTACT_METHODS: ContactMethod[] = [
     icon: 'mail',
   },
   {
-    label: 'Phone',
-    value: '+92 300 0000000',
-    href: 'tel:+923000000000',
+    label: 'WhatsApp',
+    value: '+92 344 1212354',
+    href: 'https://wa.me/923441212354?s=t',
     icon: 'phone',
   },
   {
@@ -88,7 +91,7 @@ export const FAQS: FAQItem[] = [
   {
     question: 'Can you join startup teams?',
     answer:
-      'Yes. As Co-Founder of NexusAI, I understand startup challenges and can contribute as a technical founder, lead developer, or AI specialist.',
+      'Yes. With experience as Project Coordinator & Freelancer at DevIgniteStudio, former AI & Full Stack Developer at NexusAI, and leading a 3-person team at the Alibaba Cloud AI Hackathon Pakistan 2026, I integrate quickly as a full-stack developer or technical coordinator.',
   },
   {
     question: 'Do you provide long-term support?',
@@ -132,9 +135,9 @@ export const PROFESSIONAL_LINKS: ProfessionalLink[] = [
 
 /** Resume information. */
 export const RESUME_INFO = {
-  fileName: 'Hamza_resume.pdf.pdf',
-  url: '/personal/Hamza_resume.pdf.pdf',
-  lastUpdated: 'August 2026',
+  fileName: 'Hamza_Full_Stack_Developer.pdf',
+  url: '/personal/Hamza_Full_Stack_Developer.pdf',
+  lastUpdated: 'December 2026',
 } as const;
 
 /** Contact CTA. */

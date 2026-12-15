@@ -2,12 +2,12 @@ import { Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const SUGGESTIONS = [
+  'Tell me about SupportNova AI',
   'Tell me about ExamMate AI',
   'What technologies does Hamza use?',
-  'What AI services does NexusAI offer?',
-  'Can Hamza build AI Agents?',
+  'What is Hamza’s role at DevIgniteStudio?',
+  'Tell me about Hamza’s experience at NexusAI',
   'What is his education?',
-  'Show certifications',
   'How can I contact Hamza?',
 ];
 
